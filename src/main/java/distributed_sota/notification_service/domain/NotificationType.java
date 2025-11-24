@@ -1,0 +1,20 @@
+package distributed_sota.notification_service.domain;
+
+public enum NotificationType {
+    DELIVERY_CREATED,
+    DELIVERY_REQUESTED,
+    DELIVERY_STARTED,
+    DELIVERY_COMPLETED,
+    DELIVERY_FAILED,
+
+    PAYMENT_INITIATED,
+    PAYMENT_SUCCEEDED,
+    PAYMENT_FAILED,
+    REFUND_SUCCEEDED,
+    REFUND_FAILED,
+
+    DRONE_ASSIGNED,
+    DRONE_LEFT_BASE,
+    DRONE_LOCATION_UPDATED,
+    DRONE_BACKED_TO_BASE
+}
