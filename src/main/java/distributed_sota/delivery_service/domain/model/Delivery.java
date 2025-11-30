@@ -1,0 +1,141 @@
+package distributed_sota.delivery_service.domain.model;
+
+import common.ddd.Aggregate;
+import distributed_sota.delivery_service.application.exception.*;
+import distributed_sota.delivery_service.domain.event.*;
+
+import java.util.Optional;
+import java.util.logging.Logger;
+
+public class Delivery implements Aggregate<DeliveryId> {
+
+    private static final Logger logger = Logger.getLogger("[Delivery]");
+
+    private final DeliveryId id;
+    private final DeliveryRequest request;
+
+    private DeliveryStatus status;
+    private Optional<String> droneId;
+
+    private final Price price;
+    private ETA eta;
+    private RemainingDuration remainingDuration;
+    private Location droneLocation;
+
+    //-------------------------------------------------------------------------
+    // CONSTRUCTOR
+    // -------------------------------------------------------------------------
+    public Delivery(DeliveryId id, DeliveryRequest request, ETA eta, Price price) {
+        this.id = id;
+        this.request = request;
+        this.price = price;
+        this.eta = eta;
+        this.remainingDuration = new RemainingDuration(eta);
+        this.droneId = Optional.empty();
+        this.status = DeliveryStatus.CREATED;
+    }
+
+    //-------------------------------------------------------------------------
+    // UPDATE
+    // -------------------------------------------------------------------------
+    public EtaUpdatedEvent updateDroneLocation(Location location) {
+        if (droneId.isEmpty()) {
+            throw new IllegalStateException("Cannot update location: no drone assigned");
+        }
+        this.droneLocation = location;
+
+        return EtaUpdatedEvent.from(id, request.userId(), eta, remainingDuration);
+    }
+
+    public void updateETA(ETA eta) {
+        this.eta = eta;
+    }
+
+    public void updateRemainingDuration(RemainingDuration remainingDuration) {
+        this.remainingDuration = remainingDuration;
+    }
+
+    //-------------------------------------------------------------------------
+    // NEXT STEPS
+    // -------------------------------------------------------------------------
+    public void markPaymentPending() {
+        if (status != DeliveryStatus.CREATED)
+            throw new IllegalStateException("Payment can only be pending from CREATED state");
+        this.status = DeliveryStatus.PAYMENT_PENDING;
+    }
+
+    public void markPaymentConfirmed() {
+        if (status != DeliveryStatus.PAYMENT_PENDING)
+            throw new IllegalStateException("Payment cannot be confirmed from current state");
+        this.status = DeliveryStatus.PAYMENT_CONFIRMED;
+    }
+
+    public void requestDrone() {
+        if (status != DeliveryStatus.PAYMENT_CONFIRMED)
+            throw new IllegalStateException("Cannot request drone before payment confirmation");
+        this.status = DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED;
+    }
+
+    public void assignDrone(String droneId) {
+        if (status != DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED)
+            throw new IllegalStateException("Cannot assign a drone now");
+        this.droneId = Optional.of(droneId);
+        this.status = DeliveryStatus.DRONE_ASSIGNED;
+    }
+
+    public DeliveryStartedEvent markPickedUp() {
+        if (status != DeliveryStatus.DRONE_ASSIGNED)
+            throw new IllegalStateException("Cannot pick up before drone is assigned");
+        this.status = DeliveryStatus.IN_PROGRESS;
+        return new DeliveryStartedEvent(id, request.userId());
+    }
+
+    public DeliveryCompletedEvent markDelivered() {
+        if (status != DeliveryStatus.IN_PROGRESS)
+            throw new IllegalStateException("Delivery cannot be completed now");
+        this.status = DeliveryStatus.COMPLETED;
+        return new DeliveryCompletedEvent(id, request.userId());
+    }
+
+    public DeliveryCanceledEvent cancel() throws DeliveryAlreadyCompletedException, DeliveryAlreadyStartedException {
+        if (this.status == DeliveryStatus.COMPLETED)
+            throw new DeliveryAlreadyCompletedException(id);
+        if (this.status == DeliveryStatus.IN_PROGRESS)
+            throw new DeliveryAlreadyStartedException(id);
+
+        boolean refundNeeded = (status == DeliveryStatus.PAYMENT_CONFIRMED ||
+                status == DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED ||
+                status == DeliveryStatus.DRONE_ASSIGNED);
+
+        this.status = DeliveryStatus.CANCELED;
+
+        return new DeliveryCanceledEvent(id, request.userId(), refundNeeded);
+    }
+
+    public DeliveryFailedEvent markFailed(String reason) throws DeliveryAlreadyCompletedException {
+        if (this.status == DeliveryStatus.COMPLETED)
+            throw new DeliveryAlreadyCompletedException(id);
+        if (this.status == DeliveryStatus.CANCELED)
+            throw new IllegalStateException("Delivery already canceled");
+        this.status = DeliveryStatus.FAILED;
+        return new DeliveryFailedEvent(id, request.userId(), reason);
+    }
+
+    //-------------------------------------------------------------------------
+    // GETTERS
+    // -------------------------------------------------------------------------
+    public boolean isCompleted() { return status == DeliveryStatus.COMPLETED; }
+    public boolean isStarted() { return status == DeliveryStatus.IN_PROGRESS; }
+    public boolean isCanceled() { return status == DeliveryStatus.CANCELED; }
+    public boolean isReadyToStart() { return droneId.isPresent(); }
+    public Optional<Location> getDroneLocation() { return Optional.ofNullable(droneLocation); }
+
+    @Override
+    public DeliveryId getId() { return id; }
+    public DeliveryRequest getRequest() { return request; }
+    public DeliveryStatus getStatus() { return status; }
+    public Optional<String> getDroneId() { return droneId; }
+    public Price getPrice() { return price; }
+    public RemainingDuration getRemainingDuration() { return remainingDuration; }
+    public ETA getETA() { return eta; }
+}

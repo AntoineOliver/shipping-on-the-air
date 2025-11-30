@@ -1,0 +1,140 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Delivery Service API",
+    "description": "API REST pour le microservice Delivery",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Serveur local"
+    }
+  ],
+  "paths": {
+    "/deliveries": {
+      "post": {
+        "summary": "Créer une livraison",
+        "description": "Crée une nouvelle livraison à partir d'une requête DeliveryRequest.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliveryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Delivery créée",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Delivery" }
+              }
+            }
+          },
+          "400": { "description": "InvalidDeliveryRequestException" },
+          "500": { "description": "Internal server error" }
+        }
+      }
+    },
+    "/deliveries/{id}": {
+      "get": {
+        "summary": "Récupérer une livraison",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la livraison",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Livraison trouvée",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Delivery" } }
+            }
+          },
+          "404": { "description": "Delivery not found" }
+        }
+      }
+    },
+    "/deliveries/{id}/start": {
+      "post": {
+        "summary": "Démarrer une livraison",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Livraison démarrée", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Delivery" } } } },
+          "400": { "description": "InvalidDeliveryRequestException" },
+          "402": { "description": "PaymentFailedException" },
+          "500": { "description": "Internal server error" }
+        }
+      }
+    },
+    "/deliveries/{id}/cancel": {
+      "post": {
+        "summary": "Annuler une livraison",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Livraison annulée" },
+          "404": { "description": "DeliveryNotFoundException" },
+          "409": { "description": "DeliveryAlreadyCompletedException / DeliveryAlreadyStartedException" },
+          "500": { "description": "RefundFailedException ou erreur serveur" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Delivery": {
+        "type": "object",
+        "properties": {
+          "deliveryId": { "type": "string" },
+          "userId": { "type": "string" },
+          "pickup": { "$ref": "#/components/schemas/Location" },
+          "dropoff": { "$ref": "#/components/schemas/Location" },
+          "weight": { "$ref": "#/components/schemas/Weight" },
+          "status": { "type": "string" },
+          "timeStart": { "type": "string", "format": "date-time", "nullable": true },
+          "timeEnd": { "type": "string", "format": "date-time", "nullable": true }
+        }
+      },
+      "DeliveryRequest": {
+        "type": "object",
+        "properties": {
+          "userId": { "type": "string" },
+          "pickup": { "$ref": "#/components/schemas/Location" },
+          "dropoff": { "$ref": "#/components/schemas/Location" },
+          "weight": { "$ref": "#/components/schemas/Weight" },
+          "timeStart": { "type": "string", "format": "date-time", "nullable": true },
+          "timeEnd": { "type": "string", "format": "date-time", "nullable": true }
+        },
+        "required": ["userId", "pickup", "dropoff", "weight"]
+      },
+      "Location": {
+        "type": "object",
+        "properties": {
+          "latitude": { "type": "number", "format": "double" },
+          "longitude": { "type": "number", "format": "double" }
+        },
+        "required": ["latitude", "longitude"]
+      },
+      "Weight": {
+        "type": "object",
+        "properties": {
+          "value": { "type": "number", "format": "double" },
+          "unit": { "type": "string", "enum": ["kg", "lb"] }
+        },
+        "required": ["value", "unit"]
+      }
+    }
+  }
+}

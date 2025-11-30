@@ -1,0 +1,53 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Drone Fleet Service API",
+    "version": "1.0.0",
+    "description": "API pour gérer l'assignation des drones aux livraisons"
+  },
+  "servers": [
+    { "url": "http://localhost:8080", "description": "Serveur local" }
+  ],
+  "paths": {
+    "/drones/assign": {
+      "post": {
+        "summary": "Assigner un drone à une livraison",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DroneAssignmentRequestDTO" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Drone assigné avec succès",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DroneAssignmentResponseDTO" }
+              }
+            }
+          },
+          "400": { "description": "Erreur lors de l'assignation" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DroneAssignmentRequestDTO": {
+        "type": "object",
+        "properties": { "deliveryId": { "type": "string" } },
+        "required": ["deliveryId"]
+      },
+      "DroneAssignmentResponseDTO": {
+        "type": "object",
+        "properties": {
+          "droneId": { "type": "string", "nullable": true },
+          "errorMessage": { "type": "string", "nullable": true }
+        }
+      }
+    }
+  }
+}

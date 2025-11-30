@@ -1,0 +1,11 @@
+package distributed_sota.dronefleet_service.domain.event;
+
+import distributed_sota.dronefleet_service.domain.model.*;
+
+import java.time.Instant;
+
+public record DroneAssignedEvent(String droneId, String deliveryId, Instant occurredAt) implements DroneEvent {
+    public static DroneAssignedEvent of(String droneId, String deliveryId) {
+        return new DroneAssignedEvent(droneId, deliveryId, Instant.now());
+    }
+}
