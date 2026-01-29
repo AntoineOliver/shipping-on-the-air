@@ -7,4 +7,7 @@ public record DroneMaintenanceScheduledEvent(String droneId, String reason, Inst
     public static DroneMaintenanceScheduledEvent of(String droneId, String reason) {
         return new DroneMaintenanceScheduledEvent(droneId, reason, Instant.now());
     }
+
+
+    @Override public String type() { return "DroneMaintenanceScheduledEvent"; }
 }

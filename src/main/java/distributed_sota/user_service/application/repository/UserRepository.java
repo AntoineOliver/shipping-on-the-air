@@ -1,10 +1,9 @@
-package distributed_sota.user_service.application;
+package distributed_sota.user_service.application.repository;
 
 import common.ddd.Repository;
 import common.hexagonal.OutBoundPort;
-import distributed_sota.user_service.domain.Email;
-import distributed_sota.user_service.domain.User;
-import distributed_sota.user_service.domain.UserId;
+import distributed_sota.user_service.application.exception.UserNotFoundException;
+import distributed_sota.user_service.domain.model.*;
 
 /**
  *

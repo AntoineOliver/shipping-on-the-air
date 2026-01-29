@@ -1,11 +1,9 @@
-package distributed_sota.user_service.application;
+package distributed_sota.user_service.application.service;
 
 import common.hexagonal.InBoundPort;
-import distributed_sota.user_service.domain.Email;
-import distributed_sota.user_service.domain.Password;
-import distributed_sota.user_service.domain.User;
-import distributed_sota.user_service.domain.UserId;
-import distributed_sota.user_service.domain.UserInfo;
+import distributed_sota.user_service.application.dto.*;
+import distributed_sota.user_service.application.exception.*;
+import distributed_sota.user_service.domain.model.*;
 
 @InBoundPort
 public interface UserService {

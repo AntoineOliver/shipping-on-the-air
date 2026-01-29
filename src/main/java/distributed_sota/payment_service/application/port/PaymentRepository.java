@@ -4,9 +4,11 @@ import common.ddd.Repository;
 import common.hexagonal.OutBoundPort;
 import distributed_sota.payment_service.domain.model.Payment;
 import distributed_sota.payment_service.domain.model.PaymentId;
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 @OutBoundPort
+@Component
 public interface PaymentRepository extends Repository {
 
     void save(Payment payment);

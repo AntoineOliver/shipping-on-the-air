@@ -2,88 +2,84 @@ package distributed_sota.dronefleet_service.infrastructure.adapter;
 
 import common.hexagonal.Adapter;
 import distributed_sota.dronefleet_service.application.port.DroneRepository;
-import distributed_sota.dronefleet_service.application.port.EventPublisherPort;
+import distributed_sota.dronefleet_service.application.port.DroneService;
 import distributed_sota.dronefleet_service.application.port.DroneTelemetryPort;
+import distributed_sota.dronefleet_service.application.port.EventPublisherPort;
+import distributed_sota.dronefleet_service.domain.model.Drone;
+import distributed_sota.dronefleet_service.domain.model.Location;
 import distributed_sota.dronefleet_service.domain.event.*;
-import distributed_sota.dronefleet_service.domain.model.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Simulation of telemetry: moves drones along straight lines toward their targets.
- * This component is responsible for:
- *  - advancing drones position every simulation step
- *  - consuming battery depending on km moved (uses percentPerKm)
- *  - publishing events: location updates, at-pickup, delivered
- */
 @Adapter
 @Component
 public class DroneTelemetryAdapter implements DroneTelemetryPort {
 
-    private final DroneRepository droneRepository;
-    private final EventPublisherPort eventPublisher;
-    private final double percentPerKm;
-    private final double droneSpeedKmph;
+    private static final Logger log = LoggerFactory.getLogger(DroneTelemetryAdapter.class);
 
-    public DroneTelemetryAdapter(DroneRepository droneRepository,
-                                 EventPublisherPort eventPublisher) {
+    private static final double DRONE_SPEED_KMPH = 60.0;
+    private static final double ARRIVAL_THRESHOLD_KM = 0.03; // 30 m
+
+    private final DroneRepository droneRepository;
+    private final DroneService service;
+
+    public DroneTelemetryAdapter(
+            DroneRepository droneRepository,
+            DroneService service
+    ) {
         this.droneRepository = droneRepository;
-        this.eventPublisher = eventPublisher;
-        this.percentPerKm = 2.0;
-        this.droneSpeedKmph = 60.0;
+        this.service = service;
     }
 
-    /**
-     * Simulate a time step of `minutesSimulated` (e.g. 10 minutes).
-     * Moves all drones that are BUSY and publishes events when reaching points.
-     */
     @Override
     public void simulateStep(int minutesSimulated) {
-        List<Drone> all = droneRepository.findAll();
-        double hours = minutesSimulated / 60.0;
-        double stepKm = droneSpeedKmph * hours;
+        double stepKm = DRONE_SPEED_KMPH * minutesSimulated / 60.0;
 
-        for (Drone drone : all) {
+        List<Drone> drones = droneRepository.findAllActive();
+
+        for (Drone drone : drones) {
             if (!drone.isInFlight()) continue;
-            Optional<String> optDelivery = drone.currentDeliveryId();
-            if (optDelivery.isEmpty()) continue;
 
-            // Determine current target: pickup if enRouteToPickup, else dropoff
-            Location target = drone.enRouteToPickup ? drone.pickupLocation().orElse(null) : drone.dropoffLocation().orElse(null);
-            if (target == null) continue;
+            Optional<Location> targetOpt = resolveTarget(drone);
+            if (targetOpt.isEmpty()) continue;
 
-            double remaining = drone.location().distanceTo(target);
+            Location current = drone.location();
+            Location target = targetOpt.get();
 
-            double travelKm = Math.min(stepKm, remaining);
-            Location newLoc = drone.location().moveTowards(target, travelKm);
+            double remainingKm = current.distanceTo(target);
+            double travelledKm = Math.min(stepKm, remainingKm);
 
-            // battery percent consumed for travelKm
-            double percentConsumed = travelKm * percentPerKm;
+            Location newLocation = current.moveTowards(target, travelledKm);
+            service.onDroneMoved(drone.id(),newLocation.lat(),newLocation.lon(),travelledKm);
 
-            // Update drone
-            drone.updateLocation(newLoc, travelKm, percentConsumed);
-            droneRepository.save(drone);
-
-            // publish location update event
-            eventPublisher.publish(DroneLocationUpdatedEvent.of(optDelivery.get(), drone.id().toString(), newLoc.lat(), newLoc.lon()));
-
-            // Check arrival (threshold 0.03 km ~ 30 m)
-            if (newLoc.distanceTo(target) <= 0.03) {
-                if (drone.enRouteToPickup) {
-                    // we reached pickup
-                    drone.markAtPickup();
-                    droneRepository.save(drone);
-                    eventPublisher.publish(DroneAtPickupEvent.of(optDelivery.get(), drone.id().toString()));
-                } else {
-                    // reached dropoff
-                    eventPublisher.publish(DroneDeliveredEvent.of(optDelivery.get(), drone.id().toString()));
-                    // mark delivery complete and set drone to RETURNING; actual handling in DroneService (onDeliveryCompleted) will assign base etc.
-                    drone.completeDelivery();
-                    droneRepository.save(drone);
-                }
+            if (newLocation.distanceTo(target) <= ARRIVAL_THRESHOLD_KM) {
+                publishArrivalEvent(drone);
             }
         }
     }
+
+    private Optional<Location> resolveTarget(Drone drone) {
+        if (drone.isEnRouteToPickup()) return drone.pickupLocation();
+        if (drone.isEnRouteToDropoff()) return drone.dropoffLocation();
+        if (drone.isReturningToBase()) return drone.returnBaseLocation();
+        return Optional.empty();
+    }
+
+    private void publishArrivalEvent(Drone drone) {
+        if (drone.isEnRouteToPickup()) {
+            log.info("[TELEMETRY] Drone {} reached PICKUP", drone.id());
+            service.onDroneArrivedAtPickup(drone.id(),drone.currentDeliveryId().toString());
+        } else if (drone.isEnRouteToDropoff()) {
+            log.info("[TELEMETRY] Drone {} reached DROPOFF", drone.id());
+            service.onDroneArrivedAtDropoff(drone.id(),drone.currentDeliveryId().toString());
+        } else if (drone.isReturningToBase()) {
+            log.info("[TELEMETRY] Drone {} reached BASE", drone.id());
+            service.onDroneArrivedAtBase(drone.id());
+        }
+    }
+
 }

@@ -1,7 +1,11 @@
 package distributed_sota.user_service.infrastructure.adapter;
 
-import distributed_sota.user_service.application.*;
-import distributed_sota.user_service.application.DeliveryPort;
+import distributed_sota.user_service.application.dto.*;
+import distributed_sota.user_service.application.port.DeliveryPort;
+import distributed_sota.user_service.application.service.UserServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
@@ -14,17 +18,21 @@ import org.springframework.web.client.RestTemplate;
 public class DeliveryAdapter implements DeliveryPort {
 
     private final RestTemplate restTemplate;
-    private final String deliveryServiceBaseUrl = "http://delivery-service/api/deliveries";
+    private final String baseUrl;
+    private static final Logger log = LoggerFactory.getLogger(DeliveryAdapter.class);
 
-    public DeliveryAdapter() {
-        this.restTemplate = new RestTemplate();
+    public DeliveryAdapter(RestTemplate restTemplate,
+                           @Value("${services.delivery.base-url}") String baseUrl) {
+        this.restTemplate = restTemplate;
+        this.baseUrl = baseUrl;
     }
 
     @Override
     public String createDelivery(DeliveryRequestDTO request) throws Exception {
         try {
+            log.info("[USER][DELIVERY] calling DELIVERY at {}", baseUrl);
             return restTemplate.postForObject(
-                    deliveryServiceBaseUrl,
+                    baseUrl,
                     request,
                     String.class
             );
@@ -37,7 +45,7 @@ public class DeliveryAdapter implements DeliveryPort {
     public DeliveryStatusDTO getDeliveryStatus(String deliveryId) throws Exception {
         try {
             return restTemplate.getForObject(
-                    deliveryServiceBaseUrl + "/" + deliveryId + "/status",
+                    baseUrl + "/" + deliveryId + "/status",
                     DeliveryStatusDTO.class
             );
         } catch (RestClientException ex) {
@@ -49,7 +57,7 @@ public class DeliveryAdapter implements DeliveryPort {
     public RemainingDurationDTO getRemainingDuration(String deliveryId) throws Exception {
         try {
             return restTemplate.getForObject(
-                    deliveryServiceBaseUrl + "/" + deliveryId + "/remaining-time",
+                    baseUrl + "/" + deliveryId + "/remaining-time",
                     RemainingDurationDTO.class
             );
         } catch (RestClientException ex) {

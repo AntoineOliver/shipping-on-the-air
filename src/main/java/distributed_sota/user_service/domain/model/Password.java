@@ -1,4 +1,4 @@
-package distributed_sota.user_service.domain;
+package distributed_sota.user_service.domain.model;
 
 import common.ddd.ValueObject;
 
@@ -41,5 +41,9 @@ public class Password implements ValueObject {
         return password.length() >= 8
                 && password.matches(".*[A-Z].*")
                 && password.matches(".*[0-9].*");
+    }
+
+    public static Password is(String password) {
+        return new Password(password);
     }
 }

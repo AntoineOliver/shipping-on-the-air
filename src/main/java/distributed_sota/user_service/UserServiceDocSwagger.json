@@ -1,46 +1,97 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.0.1",
   "info": {
     "title": "User Service API",
-    "version": "1.0.0",
-    "description": "API pour gérer les utilisateurs et leurs livraisons"
+    "description": "API for managing users and interacting with delivery service via orchestration.",
+    "version": "1.0.0"
   },
+  "servers": [
+    {
+      "url": "http://localhost:8081",
+      "description": "Local User Service"
+    }
+  ],
   "paths": {
+
     "/users/register": {
       "post": {
-        "summary": "Créer un nouvel utilisateur",
+        "summary": "Register a new user",
+        "tags": ["User"],
         "parameters": [
-          { "name": "name", "in": "query", "required": true, "schema": { "type": "string" } },
-          { "name": "email", "in": "query", "required": true, "schema": { "type": "string" } },
-          { "name": "password", "in": "query", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "email" }
+          },
+          {
+            "name": "password",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
         "responses": {
           "200": {
-            "description": "Utilisateur créé",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "description": "User successfully registered",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/User" }
+              }
+            }
+          },
+          "409": {
+            "description": "User already exists"
           }
         }
       }
     },
+
     "/users/{userId}/info": {
       "get": {
-        "summary": "Récupérer les informations d'un utilisateur",
+        "summary": "Get user's information",
+        "tags": ["User"],
         "parameters": [
-          { "name": "userId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
         "responses": {
           "200": {
-            "description": "Informations utilisateur",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserInfo" } } }
+            "description": "User info",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserInfo" }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found"
           }
         }
       }
     },
+
     "/users/{userId}/delivery/create": {
       "post": {
-        "summary": "Créer une livraison pour un utilisateur",
+        "summary": "Create a new delivery for the user",
+        "tags": ["Delivery Orchestration"],
         "parameters": [
-          { "name": "userId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -52,72 +103,118 @@
         },
         "responses": {
           "200": {
-            "description": "ID de la livraison créée",
-            "content": { "application/json": { "schema": { "type": "string" } } }
+            "description": "Delivery created successfully",
+            "content": {
+              "application/json": {
+                "schema": { "type": "string" }
+              }
+            }
           }
         }
       }
     },
+
     "/users/{userId}/delivery/{deliveryId}/status": {
       "get": {
-        "summary": "Récupérer le statut d'une livraison",
+        "summary": "Get delivery status for a user",
+        "tags": ["Delivery Orchestration"],
         "parameters": [
-          { "name": "userId", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "deliveryId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
         "responses": {
           "200": {
-            "description": "Statut de la livraison",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DeliveryStatusDTO" } } }
+            "description": "Delivery status",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DeliveryStatusDTO" }
+              }
+            }
           }
         }
       }
     },
+
     "/users/{userId}/delivery/{deliveryId}/eta": {
       "get": {
-        "summary": "Récupérer le temps restant d'une livraison",
+        "summary": "Get delivery ETA for a user",
+        "tags": ["Delivery Orchestration"],
         "parameters": [
-          { "name": "userId", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "deliveryId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
         "responses": {
           "200": {
-            "description": "Durée restante",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RemainingDurationDTO" } } }
+            "description": "Remaining ETA",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RemainingDurationDTO" }
+              }
+            }
           }
         }
       }
     }
+
   },
+
   "components": {
+
     "schemas": {
+
       "User": {
         "type": "object",
         "properties": {
-          "userId": { "type": "string" },
-          "email": { "type": "string" },
-          "whenCreated": { "type": "integer", "format": "int64" }
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string" }
         }
       },
+
       "UserInfo": {
         "type": "object",
         "properties": {
           "userId": { "type": "string" },
+          "name": { "type": "string" },
           "email": { "type": "string" },
-          "whenCreated": { "type": "integer", "format": "int64" }
+          "registeredAt": { "type": "string", "format": "date-time" }
         }
       },
+
       "DeliveryRequestDTO": {
         "type": "object",
         "properties": {
-          "pickupLocation": { "type": "string" },
-          "dropoffLocation": { "type": "string" },
-          "weight": { "type": "number", "format": "double" },
-          "requestedTimeStart": { "type": "string", "format": "date-time" },
-          "requestedTimeEnd": { "type": "string", "format": "date-time" }
+          "pickupLat": { "type": "number" },
+          "pickupLng": { "type": "number" },
+          "dropoffLat": { "type": "number" },
+          "dropoffLng": { "type": "number" },
+          "packageWeight": { "type": "number" }
         },
-        "required": ["pickupLocation","dropoffLocation","weight","requestedTimeStart","requestedTimeEnd"]
+        "required": [
+          "pickupLat", "pickupLng", "dropoffLat", "dropoffLng", "packageWeight"
+        ]
       },
+
       "DeliveryStatusDTO": {
         "type": "object",
         "properties": {
@@ -125,13 +222,15 @@
           "status": { "type": "string" }
         }
       },
+
       "RemainingDurationDTO": {
         "type": "object",
         "properties": {
           "deliveryId": { "type": "string" },
-          "remainingMinutes": { "type": "integer", "format": "int64" }
+          "remainingMinutes": { "type": "integer" }
         }
       }
+
     }
   }
 }

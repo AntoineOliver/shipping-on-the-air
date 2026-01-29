@@ -14,4 +14,11 @@ public interface PaymentProcessPort {
             String userId,
             String deliveryId
     );
+
+    void processRefund(
+            PaymentId paymentId,
+            Amount amount,
+            String userId,
+            String deliveryId
+    );
 }

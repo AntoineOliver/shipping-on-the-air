@@ -2,8 +2,9 @@ package distributed_sota.dronefleet_service.infrastructure.adapter;
 
 import common.hexagonal.Adapter;
 import distributed_sota.dronefleet_service.application.port.DeliveryServicePort;
-import distributed_sota.dronefleet_service.domain.model.Location;
-import distributed_sota.dronefleet_service.domain.model.DroneId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -13,39 +14,27 @@ import org.springframework.web.client.RestTemplate;
 public class DeliveryAdapter implements DeliveryServicePort {
 
     private final RestTemplate restTemplate;
-    private final String deliveryServiceBaseUrl = "http://localhost:8080/deliveries";
+    private final String baseUrl;
+    private static final Logger log = LoggerFactory.getLogger(DeliveryAdapter.class);
 
-    public DeliveryAdapter() {
-        this.restTemplate = new RestTemplate();
+
+    public DeliveryAdapter(RestTemplate restTemplate,
+                           @Value("${services.delivery.base-url}") String baseUrl) {
+        this.restTemplate = restTemplate;
+        this.baseUrl = baseUrl;
     }
 
     @Override
     public boolean deliveryExists(String deliveryId) {
-        String url = deliveryServiceBaseUrl + "/" + deliveryId + "/exists";
+        log.info("[DRONE][DELIVERY-PORT] checking delivery existence id={}", deliveryId);
+        String url = baseUrl + "/" + deliveryId + "/exists";
         ResponseEntity<Boolean> response = restTemplate.getForEntity(url, Boolean.class);
         return Boolean.TRUE.equals(response.getBody());
     }
 
     @Override
-    public Location getPickupLocation(String deliveryId) {
-        String url = deliveryServiceBaseUrl + "/" + deliveryId + "/pickup";
-        ResponseEntity<LocationDTO> response = restTemplate.getForEntity(url, LocationDTO.class);
-        if (response.getBody() == null) throw new RuntimeException("Pickup location not found");
-        return response.getBody().toLocation();
-    }
-
-    @Override
-    public Location getDropoffLocation(String deliveryId) {
-        String url = deliveryServiceBaseUrl + "/" + deliveryId + "/dropoff";
-        ResponseEntity<LocationDTO> response = restTemplate.getForEntity(url, LocationDTO.class);
-        if (response.getBody() == null) throw new RuntimeException("Dropoff location not found");
-        return response.getBody().toLocation();
-    }
-
-
-    @Override
     public void assignDroneToDelivery(String deliveryId, String droneId) {
-        String url = deliveryServiceBaseUrl + "/" + deliveryId + "/assignDrone";
+        String url = baseUrl + "/" + deliveryId + "/assignDrone";
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -55,11 +44,9 @@ public class DeliveryAdapter implements DeliveryServicePort {
         restTemplate.exchange(url, HttpMethod.POST, entity, Void.class);
     }
 
-    private record LocationDTO(double lat, double lon) {
-        public Location toLocation() {
-            return new Location(lat, lon);
-        }
-    }
+    // -------------------------------------------------
+    // DTO internes
+    // -------------------------------------------------
 
     private record AssignDroneRequest(String droneId) {}
 }

@@ -1,4 +1,11 @@
 package distributed_sota.delivery_service.application.dto;
 
-public record DroneAssignmentRequestDTO(String id, double latituded, double longituded, double latitude,
-                                        double longitude, double value, String deliveryId) { }
+public record DroneAssignmentRequestDTO(
+        String deliveryId,
+        double pickupLat,
+        double pickupLng,
+        double dropoffLat,
+        double dropoffLng,
+        double weightKg,
+        String userId
+) { }

@@ -76,15 +76,15 @@ public class Delivery implements Aggregate<DeliveryId> {
         this.status = DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED;
     }
 
-    public void assignDrone(String droneId) {
+    public WaitForPickUpEvent markWaitForPickUp() {
         if (status != DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED)
-            throw new IllegalStateException("Cannot assign a drone now");
-        this.droneId = Optional.of(droneId);
-        this.status = DeliveryStatus.DRONE_ASSIGNED;
+            throw new IllegalStateException("Cannot pick up before drone is assigned");
+        this.status = DeliveryStatus.WAIT_FOR_PICKUP;
+        return new WaitForPickUpEvent(id, request.userId());
     }
 
     public DeliveryStartedEvent markPickedUp() {
-        if (status != DeliveryStatus.DRONE_ASSIGNED)
+        if (status != DeliveryStatus.WAIT_FOR_PICKUP)
             throw new IllegalStateException("Cannot pick up before drone is assigned");
         this.status = DeliveryStatus.IN_PROGRESS;
         return new DeliveryStartedEvent(id, request.userId());
@@ -105,7 +105,7 @@ public class Delivery implements Aggregate<DeliveryId> {
 
         boolean refundNeeded = (status == DeliveryStatus.PAYMENT_CONFIRMED ||
                 status == DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED ||
-                status == DeliveryStatus.DRONE_ASSIGNED);
+                status == DeliveryStatus.WAIT_FOR_PICKUP);
 
         this.status = DeliveryStatus.CANCELED;
 

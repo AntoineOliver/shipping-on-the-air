@@ -1,65 +1,21 @@
-package distributed_sota.notification_service.application;
+package distributed_sota.notification_service.application.service;
 
-import distributed_sota.notification_service.domain.*;
+import distributed_sota.notification_service.application.port.EmailSenderPort;
+import distributed_sota.notification_service.application.port.NotificationService;
+import distributed_sota.notification_service.domain.NotificationMessage;
+import org.springframework.stereotype.Service;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.stream.Collectors;
-
+@Service
 public class NotificationServiceImpl implements NotificationService {
 
-    private final NotificationRepository repository;
+    private final EmailSenderPort emailSender;
 
-    public NotificationServiceImpl(NotificationRepository repository) {
-        this.repository = repository;
+    public NotificationServiceImpl(EmailSenderPort emailSender) {
+        this.emailSender = emailSender;
     }
 
     @Override
-    public void notify(Notification notification) {
-
-        NotificationRequestDTO notifRequest = new NotificationRequestDTO(
-                notification.userId().toString(),
-                notification.message().name(),
-                notification.type(),
-                Instant.now()
-        );
-
-        repository.save(notification);
-    }
-
-    @Override
-    public DeliveryStatusViewDTO getDeliveryStatus(String deliveryId) {
-
-        NotificationStatus lastStatus = repository.findLastStatusByDeliveryId(deliveryId);
-
-        if (lastStatus == null) {
-            return new DeliveryStatusViewDTO(
-                    deliveryId,
-                    "UNKNOWN",
-                    null,
-                    null
-            );
-        }
-
-        return new DeliveryStatusViewDTO(
-                lastStatus.deliveryId(),
-                lastStatus.status(),
-                lastStatus.updatedAt(),
-                lastStatus.droneLocation()
-        );
-    }
-
-    @Override
-    public List<NotificationResponseDTO> getAllNotifications() {
-        List<Notification> notifications = repository.findAll();
-
-        return notifications.stream()
-                .map(notification -> new NotificationResponseDTO(
-                        notification.userId().value(),
-                        notification.message().name(),
-                        notification.type(),
-                        notification.createdAt()
-                ))
-                .collect(Collectors.toList());
+    public void notify(NotificationMessage message) {
+        emailSender.sendEmail(message);
     }
 }

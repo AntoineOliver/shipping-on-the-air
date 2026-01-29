@@ -1,4 +1,4 @@
-package distributed_sota.user_service.domain;
+package distributed_sota.user_service.domain.model;
 
 import common.ddd.Aggregate;
 

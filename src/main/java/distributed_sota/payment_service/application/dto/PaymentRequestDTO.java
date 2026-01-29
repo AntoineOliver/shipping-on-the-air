@@ -1,6 +1,5 @@
 package distributed_sota.payment_service.application.dto;
 
-import distributed_sota.payment_service.domain.*;
 import distributed_sota.payment_service.domain.model.Amount;
 
 public record PaymentRequestDTO(

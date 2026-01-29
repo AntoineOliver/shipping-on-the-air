@@ -6,6 +6,9 @@ import distributed_sota.delivery_service.application.dto.DroneAssignmentResponse
 import distributed_sota.delivery_service.application.port.DroneFleetPort;
 import distributed_sota.delivery_service.domain.model.Delivery;
 import distributed_sota.delivery_service.domain.model.DeliveryId;
+import distributed_sota.payment_service.infrastructure.controller.PaymentController;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
@@ -16,16 +19,18 @@ public class DroneFleetAdapter implements DroneFleetPort {
 
     private final RestTemplate restTemplate;
     private final String baseUrl;
+    private static final Logger log = LoggerFactory.getLogger(DroneFleetAdapter.class);
 
-    public DroneFleetAdapter(@Value("${dronefleet.url:http://localhost:8081/drones}") String baseUrl) {
-        this.restTemplate = new RestTemplate();
+    public DroneFleetAdapter(RestTemplate restTemplate,
+                             @Value("${services.dronefleet.base-url}") String baseUrl) {
+        this.restTemplate = restTemplate;
         this.baseUrl = baseUrl;
     }
 
     @Override
-    public String requestDrone(Delivery delivery) throws DroneAssignmentFailedException {
-
+    public String requestDrone(Delivery delivery) {
         String url = baseUrl + "/assign";
+        log.info("[DELIVERY][DRONE] requesting drone for deliveryId={}", delivery.getId().id());
 
         DroneAssignmentRequestDTO body = new DroneAssignmentRequestDTO(
                 delivery.getId().id(),
@@ -42,21 +47,20 @@ public class DroneFleetAdapter implements DroneFleetPort {
         HttpEntity<DroneAssignmentRequestDTO> entity = new HttpEntity<>(body, headers);
 
         try {
-            ResponseEntity<DroneAssignmentResponseDTO> response = restTemplate.exchange(
+            restTemplate.exchange(
                     url,
                     HttpMethod.POST,
                     entity,
-                    DroneAssignmentResponseDTO.class
+                    Void.class
             );
+            log.info("[DELIVERY][DRONE] drone request successfully sent");
+        } catch (Exception e) {
+            log.error("[DELIVERY][DRONE] failed to send drone request", e);
+            // IMPORTANT : on ne throw PAS
+        }
 
-            if (response.getStatusCode().is2xxSuccessful()
-                    && response.getBody() != null
-                    && response.getBody().droneId() != null) {
-                return response.getBody().droneId();
-            }
-
-        } catch (Exception ignored) {}
-
-        throw new DroneAssignmentFailedException(delivery.getId());
+        // Aucun droneId ici : il arrivera par event
+        return null;
     }
+
 }

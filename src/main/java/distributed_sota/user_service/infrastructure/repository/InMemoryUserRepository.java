@@ -1,10 +1,8 @@
-package distributed_sota.user_service.infrastructure;
+package distributed_sota.user_service.infrastructure.repository;
 
-import distributed_sota.user_service.application.UserRepository;
-import distributed_sota.user_service.application.UserNotFoundException;
-import distributed_sota.user_service.domain.Email;
-import distributed_sota.user_service.domain.User;
-import distributed_sota.user_service.domain.UserId;
+import distributed_sota.user_service.application.repository.UserRepository;
+import distributed_sota.user_service.application.exception.UserNotFoundException;
+import distributed_sota.user_service.domain.model.*;
 
 import java.util.*;
 

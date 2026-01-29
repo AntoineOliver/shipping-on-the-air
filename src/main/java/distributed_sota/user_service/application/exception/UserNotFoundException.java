@@ -1,7 +1,7 @@
-package distributed_sota.user_service.application;
+package distributed_sota.user_service.application.exception;
 
-import distributed_sota.user_service.domain.Email;
-import distributed_sota.user_service.domain.UserId;
+import distributed_sota.user_service.domain.model.Email;
+import distributed_sota.user_service.domain.model.UserId;
 
 public class UserNotFoundException extends Exception {
 

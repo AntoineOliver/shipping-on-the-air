@@ -1,6 +1,7 @@
-package distributed_sota.user_service.application;
+package distributed_sota.user_service.application.port;
 
 import common.hexagonal.OutBoundPort;
+import distributed_sota.user_service.application.dto.*;
 
 @OutBoundPort
 public interface DeliveryPort {

@@ -4,10 +4,14 @@ import distributed_sota.delivery_service.application.exception.PaymentFailedExce
 import distributed_sota.delivery_service.application.exception.RefundFailedException;
 import distributed_sota.delivery_service.application.port.PaymentPort;
 import distributed_sota.delivery_service.application.dto.PaymentRequestDTO;
+import distributed_sota.delivery_service.application.service.DeliveryServiceImpl;
 import distributed_sota.delivery_service.domain.model.DeliveryId;
 import distributed_sota.delivery_service.domain.model.Price;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
@@ -17,8 +21,11 @@ public class PaymentAdapter implements PaymentPort {
     private final RestTemplate restTemplate;
     private final String baseUrl;
 
+    private static final Logger log = LoggerFactory.getLogger(DeliveryServiceImpl.class);
+
+
     public PaymentAdapter(RestTemplate restTemplate,
-                          @Value("${payment.url:http://payment-service/api/payments}") String baseUrl) {
+                          @Value("${services.payment.base-url}") String baseUrl) {
         this.restTemplate = restTemplate;
         this.baseUrl = baseUrl;
     }
@@ -33,10 +40,15 @@ public class PaymentAdapter implements PaymentPort {
         );
 
         try {
-            restTemplate.postForObject(baseUrl + "/request", request, Void.class);
-        } catch (RestClientException e) {
+            restTemplate.postForEntity(baseUrl + "/payment", request, Void.class);
+        } catch (HttpStatusCodeException e) {
+            log.error("Payment error status={}, body={}",
+                    e.getStatusCode(),
+                    e.getResponseBodyAsString()
+            );
             throw new PaymentFailedException();
         }
+
     }
 
     @Override

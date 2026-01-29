@@ -8,4 +8,6 @@ public record DroneAssignedEvent(String droneId, String deliveryId, Instant occu
     public static DroneAssignedEvent of(String droneId, String deliveryId) {
         return new DroneAssignedEvent(droneId, deliveryId, Instant.now());
     }
+
+    @Override public String type() { return "DroneAssignedEvent"; }
 }

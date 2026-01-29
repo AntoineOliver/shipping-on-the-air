@@ -8,4 +8,6 @@ public record DroneBackedToBaseEvent(String droneId, String baseId, Instant occu
     public static DroneBackedToBaseEvent of(String droneId, String baseId) {
         return new DroneBackedToBaseEvent(droneId, baseId, Instant.now());
     }
+
+    @Override public String type() { return "DroneBackedToBaseEvent"; }
 }

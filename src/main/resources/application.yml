@@ -1,11 +1,3 @@
-server:
-  port: 8080
-
 spring:
   kafka:
     bootstrap-servers: localhost:9092
-    consumer:
-      group-id: delivery-service
-      auto-offset-reset: earliest
-    listener:
-      ack-mode: record

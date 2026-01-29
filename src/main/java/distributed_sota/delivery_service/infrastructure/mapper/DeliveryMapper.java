@@ -8,17 +8,15 @@ import java.time.Instant;
 
 public class DeliveryMapper {
 
-    public static Delivery toDomain(DeliveryId id, DeliveryRequestDTO dto) throws InvalidDeliveryRequestException {
-        DeliveryRequest req = new DeliveryRequest(
+    public static DeliveryRequest toRequest(DeliveryRequestDTO dto) throws InvalidDeliveryRequestException {
+        return new DeliveryRequest(
                 dto.userId(),
                 new Location(dto.pickupLat(), dto.pickupLng()),
-                new Location(dto.dropoffLat(), dto.dropoffLng()),
+                new Location(dto.dropoffLat(), dto.dropoffLon()),
                 new Weight(dto.weight()),
                 dto.requestedStart(),
                 dto.requestedEnd()
         );
-
-        return new Delivery(id, req, null, null);
     }
 
     public static DeliveryDTO toDTO(Delivery delivery) {

@@ -1,6 +1,10 @@
 package distributed_sota.dronefleet_service.domain.model;
 
+import java.util.Objects;
+
 public record Location(double lat, double lon) {
+
+
     public double distanceTo(Location other) {
         // Haversine would be more accurate; here we keep a simple approximation in km
         double R = 6371.0; // Earth radius in km
@@ -22,5 +26,22 @@ public record Location(double lat, double lon) {
         double newLat = this.lat + (target.lat - this.lat) * ratio;
         double newLon = this.lon + (target.lon - this.lon) * ratio;
         return new Location(newLat, newLon);
+    }
+
+    public double lat() { return lat; }
+    public double lon() { return lon; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Location)) return false;
+        Location that = (Location) o;
+        return Double.compare(that.lat, lat) == 0
+                && Double.compare(that.lon, lon) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(lat, lon);
     }
 }

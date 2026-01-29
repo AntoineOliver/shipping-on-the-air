@@ -8,133 +8,168 @@ import java.util.Optional;
 
 public class Drone implements Aggregate<DroneId> {
 
+    /* =========================
+       === ENUMS INTERNES ======
+       ========================= */
+
+    public enum MissionPhase {
+        NONE,
+        TO_PICKUP,
+        TO_DROPOFF,
+        RETURNING
+    }
+
+    /* =========================
+       === ATTRIBUTS ===========
+       ========================= */
+
     private final DroneId id;
     private BaseId baseId;
     private Battery battery;
     private Location location;
     private DroneState state;
-    private MaintenanceStatus maintenance;
     private double kilometrage;
-    private String currentDeliveryId;
 
-    // mission targets (set when assigned)
+    // mission
+    private String currentDeliveryId;
     private Location pickupLocation;
     private Location dropoffLocation;
-    public boolean enRouteToPickup; // true: going to pickup; false: going to dropoff
+    private Location returnBaseLocation;
+    private MissionPhase missionPhase;
 
-    private Instant lastMaintenanceAt;
 
-    public Drone(DroneId id, BaseId baseId, Battery battery, Location location, Double kilometrage) {
+    /* =========================
+       === CONSTRUCTEUR =========
+       ========================= */
+
+    public Drone(DroneId id,
+                 BaseId baseId,
+                 Battery battery,
+                 Location location,
+                 Double kilometrage) {
+
         this.id = Objects.requireNonNull(id);
         this.baseId = Objects.requireNonNull(baseId);
         this.battery = Objects.requireNonNull(battery);
         this.location = Objects.requireNonNull(location);
+
         this.kilometrage = kilometrage == null ? 0.0 : kilometrage;
+
         this.state = DroneState.AVAILABLE;
-        this.maintenance = MaintenanceStatus.OK;
+        this.missionPhase = MissionPhase.NONE;
+
         this.currentDeliveryId = null;
         this.pickupLocation = null;
         this.dropoffLocation = null;
-        this.enRouteToPickup = false;
-        this.lastMaintenanceAt = Instant.now();
+        this.returnBaseLocation = null;
+
     }
+
+    /* =========================
+       === GETTERS =============
+       ========================= */
 
     public DroneId id() { return id; }
     public BaseId baseId() { return baseId; }
     public Battery battery() { return battery; }
     public Location location() { return location; }
     public DroneState state() { return state; }
-    public MaintenanceStatus maintenance() { return maintenance; }
     public double kilometrage() { return kilometrage; }
-    public Optional<String> currentDeliveryId() { return Optional.ofNullable(currentDeliveryId); }
-    public Instant lastMaintenanceAt() { return lastMaintenanceAt; }
 
-    public Optional<Location> pickupLocation() { return Optional.ofNullable(pickupLocation); }
-    public Optional<Location> dropoffLocation() { return Optional.ofNullable(dropoffLocation); }
-
-    public boolean isInFlight() {
-        return state == DroneState.BUSY;
+    public Optional<String> currentDeliveryId() {
+        return Optional.ofNullable(currentDeliveryId);
     }
 
-    // assign drone to delivery and set mission coordinates
+    public Optional<Location> pickupLocation() {
+        return Optional.ofNullable(pickupLocation);
+    }
+
+    public Optional<Location> dropoffLocation() {
+        return Optional.ofNullable(dropoffLocation);
+    }
+
+    public Optional<Location> returnBaseLocation() {
+        return Optional.ofNullable(returnBaseLocation);
+    }
+
+    /* =========================
+       === ÉTAT & MISSION ======
+       ========================= */
+
+    public boolean isInFlight() {
+        return missionPhase != MissionPhase.NONE;
+    }
+
+    public boolean isEnRouteToPickup() {
+        return missionPhase == MissionPhase.TO_PICKUP;
+    }
+
+    public boolean isEnRouteToDropoff() {
+        return missionPhase == MissionPhase.TO_DROPOFF;
+    }
+
+    public boolean isReturningToBase() {
+        return missionPhase == MissionPhase.RETURNING;
+    }
+
+    /* =========================
+       === COMMANDES MÉTIER ====
+       ========================= */
+
+    /** Assignation initiale */
     public void assignToDelivery(String deliveryId, Location pickup, Location dropoff) {
-        if (state != DroneState.AVAILABLE) throw new IllegalStateException("Drone not available");
+        if (state != DroneState.AVAILABLE)
+            throw new IllegalStateException("Drone not available");
+
         this.currentDeliveryId = deliveryId;
         this.pickupLocation = pickup;
         this.dropoffLocation = dropoff;
-        this.enRouteToPickup = true;
+        this.missionPhase = MissionPhase.TO_PICKUP;
         this.state = DroneState.BUSY;
     }
 
-    public void departForPickup() {
-        this.enRouteToPickup = true;
-        this.state = DroneState.BUSY;
-    }
-
-    // update location and battery, accumulate km
-    public void updateLocation(Location newLocation, double kmDelta, double percentConsumed) {
+    /** Avancement physique */
+    public void updateLocation(Location newLocation, double kmDelta, Battery newBattery) {
         this.location = newLocation;
         this.kilometrage += kmDelta;
-        this.battery = battery.consumePercent((int)Math.ceil(percentConsumed));
+        this.battery = newBattery;
     }
 
-    // called when drone reaches pickup
+
+    /** Pickup atteint */
     public void markAtPickup() {
-        // after pickup we head to dropoff
-        this.enRouteToPickup = false;
+        if (missionPhase != MissionPhase.TO_PICKUP)
+            throw new IllegalStateException("Not en route to pickup");
+
+        this.missionPhase = MissionPhase.TO_DROPOFF;
     }
 
-    // called when delivery finished
-    public void completeDelivery() {
-        this.currentDeliveryId = null;
-        this.pickupLocation = null;
-        this.dropoffLocation = null;
-        this.enRouteToPickup = false;
+    /** Livraison terminée → retour base */
+    public void startReturnToBase(Location baseLocation) {
+        if (missionPhase != MissionPhase.TO_DROPOFF)
+            throw new IllegalStateException("Cannot return, delivery not completed");
+
+        this.returnBaseLocation = baseLocation;
+        this.missionPhase = MissionPhase.RETURNING;
         this.state = DroneState.RETURNING;
     }
 
-    // drone arrives back to base
-    public void arriveAtBase(BaseId newBase) {
-        this.baseId = newBase;
+    public void arriveAtBase() {
         this.state = DroneState.AVAILABLE;
-        // simple recharge on arrival
+
+        this.missionPhase = MissionPhase.NONE;
+
+        this.currentDeliveryId = null;
+        this.pickupLocation = null;
+        this.dropoffLocation = null;
+        this.returnBaseLocation = null;
+
         this.battery = battery.recharge();
     }
 
-    public boolean needsMaintenance(double kmThreshold) {
-        return this.kilometrage >= kmThreshold;
-    }
-
-    public void scheduleMaintenance() {
-        this.maintenance = MaintenanceStatus.SCHEDULED;
-        this.state = DroneState.MAINTENANCE;
-    }
-
-    public void startMaintenance() {
-        this.maintenance = MaintenanceStatus.IN_PROGRESS;
-        this.state = DroneState.MAINTENANCE;
-    }
-
-    public void finishMaintenance() {
-        this.maintenance = MaintenanceStatus.OK;
-        this.lastMaintenanceAt = Instant.now();
-        this.state = DroneState.AVAILABLE;
-    }
-
-    // estimate km remaining to finish current mission (pickup -> dropoff -> back to base)
-    public double estimatedRemainingKm(Location baseLocation) {
-        if (pickupLocation == null || dropoffLocation == null) return 0.0;
-        double d = 0.0;
-        if (enRouteToPickup) {
-            d += location.distanceTo(pickupLocation);
-            d += pickupLocation.distanceTo(dropoffLocation);
-            d += dropoffLocation.distanceTo(baseLocation);
-        } else {
-            d += location.distanceTo(dropoffLocation);
-            d += dropoffLocation.distanceTo(baseLocation);
-        }
-        return d;
-    }
+    /* =========================
+       === DDD =================
+       ========================= */
 
     @Override
     public DroneId getId() {
@@ -143,6 +178,12 @@ public class Drone implements Aggregate<DroneId> {
 
     @Override
     public String toString() {
-        return "Drone{" + id + " state=" + state + " loc=" + location + " battery=" + battery.percent() + "%}";
+        return "Drone{" +
+                "id=" + id +
+                ", state=" + state +
+                ", mission=" + missionPhase +
+                ", location=" + location +
+                ", battery=" + battery.percent() + "%" +
+                '}';
     }
 }

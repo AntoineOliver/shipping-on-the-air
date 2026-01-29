@@ -6,21 +6,16 @@ import distributed_sota.delivery_service.domain.model.*;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
+
 
 @Adapter
 public class InMemoryDeliveryRepository implements DeliveryRepository {
 
     private static final Logger logger = Logger.getLogger("[DeliveryRepo]");
-
-    // storage: deliveryId → Delivery
+    private final AtomicInteger counter = new AtomicInteger(0);
     private final Map<String, Delivery> deliveries = new ConcurrentHashMap<>();
-
-    @Override
-    public void addDelivery(Delivery delivery) {
-        deliveries.put(delivery.getId().id(), delivery);
-        logger.info("Added delivery " + delivery.getId().id());
-    }
 
     @Override
     public void updateDelivery(Delivery delivery) {
@@ -58,5 +53,15 @@ public class InMemoryDeliveryRepository implements DeliveryRepository {
                 .stream()
                 .filter(d -> d.getDroneId().isPresent() && d.getDroneId().equals(droneId))
                 .toList();
+    }
+
+    @Override
+    public String nextId() {
+        return "order-" + String.format("%04d", counter.incrementAndGet());
+    }
+
+    @Override
+    public boolean existsById(DeliveryId id) {
+        return deliveries.containsKey(id.id());
     }
 }

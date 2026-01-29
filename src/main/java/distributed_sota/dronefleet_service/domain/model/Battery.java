@@ -14,23 +14,21 @@ public record Battery(int percent) {
         return new Battery(next);
     }
 
-    /** Consumes percentage based on km travelled and a rate (percentPerKm) */
     public Battery consumeForKm(double km, double percentPerKm) {
         int consumed = (int) Math.ceil(km * percentPerKm);
         return consumePercent(consumed);
     }
 
-    public boolean needsRecharge() {
-        return percent < 20;
-    }
 
     public Battery recharge() {
         return new Battery(100);
     }
 
-    /** Partial recharge: adds percent per minute passed. */
+    /*
     public Battery rechargePerMinutes(int minutes, int percentPerMinute) {
         int next = Math.min(100, percent + minutes * percentPerMinute);
         return new Battery(next);
     }
+    */
+
 }

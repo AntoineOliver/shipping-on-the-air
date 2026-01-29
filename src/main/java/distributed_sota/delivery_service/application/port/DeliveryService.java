@@ -56,4 +56,11 @@ public interface DeliveryService {
 
     RemainingDuration getTimeLeft(DeliveryId deliveryId) throws DeliveryNotFoundException;
 
+    boolean deliveryExists(DeliveryId id);
+
+    Location getPickupLocation(DeliveryId id) throws DeliveryNotFoundException;
+
+    Location getDropoffLocation(DeliveryId id) throws DeliveryNotFoundException;
+
+
 }

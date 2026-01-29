@@ -6,4 +6,7 @@ public record DroneCannotBeAssignedEvent(String deliveryId, String reason, Insta
     public static DroneCannotBeAssignedEvent of(String deliveryId, String reason) {
         return new DroneCannotBeAssignedEvent(deliveryId, reason, Instant.now());
     }
+
+
+    @Override public String type() { return "DroneCannotBeAssignedEvent"; }
 }

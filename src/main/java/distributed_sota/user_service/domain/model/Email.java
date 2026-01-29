@@ -1,4 +1,4 @@
-package distributed_sota.user_service.domain;
+package distributed_sota.user_service.domain.model;
 
 import common.ddd.ValueObject;
 
@@ -21,5 +21,9 @@ public record Email(String value) implements ValueObject {
         if (!EMAIL_PATTERN.matcher(value).matches()) {
             throw new IllegalArgumentException("Invalid email format: " + value);
         }
+    }
+
+    public static Email is(String email) {
+        return new Email(email);
     }
 }

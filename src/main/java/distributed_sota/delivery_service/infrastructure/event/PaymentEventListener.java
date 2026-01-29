@@ -3,35 +3,54 @@ package distributed_sota.delivery_service.infrastructure.event;
 import distributed_sota.delivery_service.application.port.DeliveryService;
 import distributed_sota.delivery_service.domain.model.DeliveryId;
 import distributed_sota.delivery_service.infrastructure.mapper.DomainEventMapper;
+import distributed_sota.delivery_service.infrastructure.mapper.PaymentEventMapper;
+import distributed_sota.payment_service.infrastructure.event.PaymentEventPublisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-
 @Component
 public class PaymentEventListener {
 
     private final DeliveryService deliveryService;
-    private final DomainEventMapper mapper;
+    private final PaymentEventMapper paymentEventMapper;
 
-    public PaymentEventListener(DeliveryService deliveryService, DomainEventMapper mapper) {
+    private static final Logger log = LoggerFactory.getLogger(PaymentEventListener.class);
+
+    public PaymentEventListener(
+            DeliveryService deliveryService,
+            PaymentEventMapper paymentEventMapper
+    ) {
         this.deliveryService = deliveryService;
-        this.mapper = mapper;
+        this.paymentEventMapper = paymentEventMapper;
     }
 
-    @KafkaListener(topics = "payment-events", groupId = "delivery-service")
+    @KafkaListener(topics = "payment-events")
     public void onPaymentEvent(String json) {
-        try {
-            Object eventObj = mapper.fromJson(json);
 
-            if (eventObj instanceof PaymentEvent event) {
-                DeliveryId id = new DeliveryId(event.deliveryId());
-                switch (event.type()) {
-                    case PAYMENT_SUCCEEDED -> deliveryService.onPaymentAccepted(id);
-                    case PAYMENT_FAILED -> deliveryService.failDelivery(id, "Payment failed");
-                    case REFUND_SUCCEEDED, REFUND_FAILED -> { /* optional */ }
-                }
+        log.info("[KAFKA][DELIVERY] raw message received={}", json);
+
+        try {
+            PaymentEvent event = paymentEventMapper.fromJson(json);
+            if (event == null) {
+                log.info("[KAFKA][DELIVERY] payment event ignored");
+                return;
             }
+
+            DeliveryId id = new DeliveryId(event.deliveryId());
+
+            switch (event.type()) {
+                case PAYMENT_SUCCEEDED ->
+                        deliveryService.onPaymentAccepted(id);
+
+                case PAYMENT_FAILED ->
+                        deliveryService.failDelivery(id, "Payment failed");
+
+                default -> { }
+            }
+
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("[KAFKA][DELIVERY] failed to process payment event", e);
         }
     }
 }

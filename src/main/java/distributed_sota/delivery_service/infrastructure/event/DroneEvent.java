@@ -5,8 +5,7 @@ public record DroneEvent(
         String droneId,
         DroneEventType type,
         Double latitude,
-        Double longitude,
-        long timestamp
+        Double longitude
 ) {
 
     public enum DroneEventType {

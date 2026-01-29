@@ -10,7 +10,6 @@ import java.util.Optional;
 @OutBoundPort
 public interface DeliveryRepository extends Repository{
 
-
     void updateDelivery(Delivery delivery);
 
     void saveDelivery(Delivery delivery);
@@ -24,4 +23,6 @@ public interface DeliveryRepository extends Repository{
     List<Delivery> findByDroneId(String droneId);
 
     String nextId();
+
+    boolean existsById(DeliveryId id);
 }

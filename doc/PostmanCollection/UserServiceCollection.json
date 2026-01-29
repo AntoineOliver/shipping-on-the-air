@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "User Service – API (corrected)",
+    "_postman_id": "user-service-collection-corrected-0001",
+    "description": "Collection Postman pour UserService (endpoints corrigés : register uses form-data, createDelivery uses lat/lon + instants).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User (form-urlencoded)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "name", "value": "Antoine", "type": "text" },
+            { "key": "email", "value": "antoine@example.com", "type": "text" },
+            { "key": "password", "value": "Test1234", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{userServiceUrl}}/users/register",
+          "host": ["{{userServiceUrl}}"],
+          "path": ["users","register"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  let body = pm.response.json();",
+              "  // try common id locations",
+              "  const id = body.id || body.userId || body.value || (body.user && body.user.id);",
+              "  if (id) pm.environment.set('userId', id);",
+              "  console.log('Saved userId ->', pm.environment.get('userId'));",
+              "} else { console.log('Register failed', pm.response.text()); }"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Get User Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{userServiceUrl}}/users/{{userId}}/info",
+          "host": ["{{userServiceUrl}}"],
+          "path": ["users","{{userId}}","info"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Delivery (via User Service) - JSON body with lat/lon + instants",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pickupLocationLat\": 48.8566,\n  \"pickupLocationLon\": 2.3522,\n  \"dropoffLocationLat\": 45.7640,\n  \"dropoffLocationLon\": 4.8357,\n  \"weight\": 12.5,\n  \"requestedTimeStart\": \"2025-12-01T08:00:00Z\",\n  \"requestedTimeEnd\": \"2025-12-01T12:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{userServiceUrl}}/users/{{userId}}/delivery/create",
+          "host": ["{{userServiceUrl}}"],
+          "path": ["users","{{userId}}","delivery","create"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  // createDelivery returns an id (string) according to controller signature",
+              "  let bodyText = pm.response.text();",
+              "  // try parse json, otherwise use raw text",
+              "  try {",
+              "    const json = pm.response.json();",
+              "    const id = json.deliveryId || json.id || json.value || bodyText;",
+              "    if (id) pm.environment.set('deliveryId', id);",
+              "  } catch(e) {",
+              "    if (bodyText && bodyText.length>0) pm.environment.set('deliveryId', bodyText);",
+              "  }",
+              "  console.log('Saved deliveryId ->', pm.environment.get('deliveryId'));",
+              "} else { console.log('Create delivery failed', pm.response.text()); }"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Get Delivery Status (via User Service)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{userServiceUrl}}/users/{{userId}}/delivery/{{deliveryId}}/status",
+          "host": ["{{userServiceUrl}}"],
+          "path": ["users","{{userId}}","delivery","{{deliveryId}}","status"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Remaining Duration (via User Service)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{userServiceUrl}}/users/{{userId}}/delivery/{{deliveryId}}/eta",
+          "host": ["{{userServiceUrl}}"],
+          "path": ["users","{{userId}}","delivery","{{deliveryId}}","eta"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [],
+  "variable": []
+}

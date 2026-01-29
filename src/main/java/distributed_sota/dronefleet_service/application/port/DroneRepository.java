@@ -10,6 +10,12 @@ import java.util.Optional;
 public interface DroneRepository {
     Optional<Drone> findById(DroneId id);
     void save(Drone drone);
+    boolean isPresent(DroneId droneId);
     List<Drone> findAll();
+
+    List<Drone> findAllActive();
+
     List<Drone> findAvailableByBase(BaseId baseId);
+    void deleteById(DroneId droneId);
+    int nextId();
 }
