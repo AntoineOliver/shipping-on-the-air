@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="36b01540-98b0-4e9c-8e7c-6d3c5455069e" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/drone_base_creation.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/run_all_bootrun.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenarios/scenario_1_base.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenarios/scenario_2_concurrent.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenarios/scenario_3_waitForDroneFree.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/scheduler/schedulerDelivery.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradlew.bat" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/run_all_services_tmux.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/dto/RemainingDurationDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/dto/RemainingDurationDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/port/DeliveryRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/port/DeliveryRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/port/DeliveryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/port/DeliveryService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/service/DeliveryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/service/DeliveryServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/Delivery.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/Delivery.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/RemainingDuration.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/RemainingDuration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/service/DeliveryCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/service/DeliveryCalculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/DeliveryServiceMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/DeliveryServiceMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/adapter/DroneFleetAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/adapter/DroneFleetAdapter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/controller/DeliveryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/controller/DeliveryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/event/DroneEventListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/event/DroneEventListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/mapper/DeliveryMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/mapper/DeliveryMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/repository/InMemoryDeliveryRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/repository/InMemoryDeliveryRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/application/service/DroneServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/application/service/DroneServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/domain/model/Drone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/domain/model/Drone.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/infrastructure/adapter/DroneTelemetryAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/dronefleet_service/infrastructure/adapter/DroneTelemetryAdapter.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="C://wsl.localhost/Ubuntu/home/antoineoliver/.gradle/wrapper/dists/gradle-8.14-bin/38aieal9i53h9rfe7vjup95b9/gradle-8.14" javaHome="C:\home\antoineoliver\.sdkman\candidates\java\22-open" gradleVersion="8.14" />
+  <component name="ProjectCodeStyleSettingsMigration">
+    <option name="version" value="2" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3CMGphAKvDm3igvonq60kAXoB7f" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\antoi\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\Shell Script\\linux\\amd64\\shellcheck",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "//wsl.localhost/Ubuntu/home/antoineoliver/projets/SAP/A1/shipping-on-the-air/scenarios",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="\\wsl.localhost\Ubuntu\home\antoineoliver\projets\SAP\A1\shipping-on-the-air\scenarios" />
+      <recent name="\\wsl.localhost\Ubuntu\home\antoineoliver\projets\SAP\A1\shipping-on-the-air" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.28539.33" />
+        <option value="bundled-js-predefined-d6986cc7102b-a71380e98a7c-JavaScript-IU-252.28539.33" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="36b01540-98b0-4e9c-8e7c-6d3c5455069e" name="Changes" comment="" />
+      <created>1776188209400</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1776188209400</updated>
+      <workItem from="1776188210734" duration="147000" />
+      <workItem from="1776188651558" duration="132000" />
+      <workItem from="1776191484873" duration="661000" />
+      <workItem from="1776270802644" duration="12288000" />
+      <workItem from="1776412100801" duration="8917000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

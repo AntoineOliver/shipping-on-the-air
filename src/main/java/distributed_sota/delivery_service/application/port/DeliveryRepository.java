@@ -25,4 +25,6 @@ public interface DeliveryRepository extends Repository{
     String nextId();
 
     boolean existsById(DeliveryId id);
+
+    List<Delivery> findAllByStatus(DeliveryStatus deliveryStatus);
 }

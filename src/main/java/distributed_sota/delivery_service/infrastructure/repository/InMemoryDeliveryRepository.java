@@ -64,4 +64,11 @@ public class InMemoryDeliveryRepository implements DeliveryRepository {
     public boolean existsById(DeliveryId id) {
         return deliveries.containsKey(id.id());
     }
+
+    @Override
+    public List<Delivery> findAllByStatus(DeliveryStatus deliveryStatus) {
+        return deliveries.values().stream()
+                .filter(d -> d.getStatus() == deliveryStatus)
+                .toList();
+    }
 }

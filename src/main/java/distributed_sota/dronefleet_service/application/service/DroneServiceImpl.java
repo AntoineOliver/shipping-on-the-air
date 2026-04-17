@@ -179,27 +179,27 @@ public class DroneServiceImpl implements DroneService {
 
         log.info("[DRONE SERVICE] Drone {} delivered package", droneId);
 
-        Base b = getBase(drone.baseId());
-        drone.startReturnToBase(b.location());
-
-        Base base = getBase(drone.baseId());
-        drone.startReturnToBase(base.location());
-
-        droneRepository.save(drone);
-
         eventPublisher.publish(
                 new DroneDeliveredEvent(deliveryId, droneId.id(),Instant.now())
         );
+
+        Base base = getBase(drone.baseId());
+        log.info("[DRONE SERVICE] drone = {} before return to base", drone.toString());
+        drone.startReturnToBase(base.location());
+
+        droneRepository.save(drone);
     }
 
     @Override
     public void onDroneArrivedAtBase(DroneId droneId) {
         Drone drone = getDrone(droneId);
+        Base base = getBase(drone.baseId());
 
         log.info("[DRONE SERVICE] Drone {} arrived back at BASE {}",
                 droneId, drone.baseId());
 
         drone.arriveAtBase();
+        base.registerDrone(drone.id());
         droneRepository.save(drone);
 
     }
@@ -207,14 +207,27 @@ public class DroneServiceImpl implements DroneService {
     @Override
     public void onDroneMoved(DroneId droneId, double lat, double lon, double travelledKm) {
         Drone drone = getDrone(droneId);
-        Battery updatedBattery =
-                drone.battery().consumeForKm(travelledKm, BATTERY_PERCENT_PER_KM);
+
+        Battery updatedBattery = drone.battery().consumeForKm(travelledKm, BATTERY_PERCENT_PER_KM);
+
         drone.updateLocation(
                 new Location(lat, lon),
                 travelledKm,
                 updatedBattery
         );
+
         droneRepository.save(drone);
+
+        drone.currentDeliveryId().ifPresent(deliveryId -> {
+            DroneLocationUpdatedEvent event = DroneLocationUpdatedEvent.of(
+                    deliveryId,
+                    droneId.id(),
+                    drone.location().lat(),
+                    drone.location().lon()
+            );
+            log.info("[DRONE SERVICE] Publishing DroneLocationUpdatedEvent: {}", event);
+            eventPublisher.publish(event);
+        });
     }
 
 

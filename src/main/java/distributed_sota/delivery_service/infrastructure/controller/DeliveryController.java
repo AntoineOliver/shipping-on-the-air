@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
+
 
 @RestController
 @RequestMapping("/deliveries")
@@ -54,8 +56,17 @@ public class DeliveryController {
     public ResponseEntity<RemainingDurationDTO> remaining(@PathVariable String deliveryId) throws DeliveryNotFoundException {
         log.info("[DELIVERY][REMAINING-TIME] request remaining-time delivery with id={}",deliveryId);
         RemainingDuration remaining = deliveryService.getTimeLeft(DeliveryId.of(deliveryId));
+        Optional<Location> locDrone = deliveryService.getDroneLocation(DeliveryId.of(deliveryId));
+        Location location = locDrone.orElse(null);
         log.info("[DELIVERY][REMAINING-TIME] remaining-time delivery with id={}",deliveryId);
-        return ResponseEntity.ok(new RemainingDurationDTO(deliveryId,remaining.value().toMinutes()));
+        return ResponseEntity.ok(
+                new RemainingDurationDTO(
+                        deliveryId,
+                        remaining.value().toMinutes(),
+                        location != null ? location.latitude() : null,
+                        location != null ? location.longitude() : null
+                )
+        );
     }
 
     // -------------------------------------------------

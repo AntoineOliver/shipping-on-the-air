@@ -40,7 +40,9 @@ public class DeliveryMapper {
     public static RemainingDurationDTO toRemainingDTO(Delivery delivery) {
         return new RemainingDurationDTO(
                 delivery.getId().id(),
-                delivery.getRemainingDuration().value().toMinutes()
+                delivery.getRemainingDuration().value().toMinutes(),
+                delivery.getDroneLocation().get().latitude(),
+                delivery.getDroneLocation().get().longitude()
         );
     }
 }

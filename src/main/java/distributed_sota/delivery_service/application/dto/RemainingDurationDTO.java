@@ -2,5 +2,7 @@ package distributed_sota.delivery_service.application.dto;
 
 public record RemainingDurationDTO(
         String deliveryId,
-        long remainingMinutes
+        long remainingMinutes,
+        double lat,
+        double lon
 ) { }

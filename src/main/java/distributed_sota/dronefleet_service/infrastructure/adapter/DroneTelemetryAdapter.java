@@ -21,7 +21,7 @@ public class DroneTelemetryAdapter implements DroneTelemetryPort {
 
     private static final Logger log = LoggerFactory.getLogger(DroneTelemetryAdapter.class);
 
-    private static final double DRONE_SPEED_KMPH = 60.0;
+    private static final double DRONE_SPEED_KMPH = 15.0;
     private static final double ARRIVAL_THRESHOLD_KM = 0.03; // 30 m
 
     private final DroneRepository droneRepository;
@@ -72,10 +72,12 @@ public class DroneTelemetryAdapter implements DroneTelemetryPort {
     private void publishArrivalEvent(Drone drone) {
         if (drone.isEnRouteToPickup()) {
             log.info("[TELEMETRY] Drone {} reached PICKUP", drone.id());
-            service.onDroneArrivedAtPickup(drone.id(),drone.currentDeliveryId().toString());
+            Optional<String> deliveryIdOpt = drone.currentDeliveryId();
+            deliveryIdOpt.ifPresent(s -> service.onDroneArrivedAtPickup(drone.id(), s));
         } else if (drone.isEnRouteToDropoff()) {
             log.info("[TELEMETRY] Drone {} reached DROPOFF", drone.id());
-            service.onDroneArrivedAtDropoff(drone.id(),drone.currentDeliveryId().toString());
+            Optional<String> deliveryIdOpt = drone.currentDeliveryId();
+            deliveryIdOpt.ifPresent(s -> service.onDroneArrivedAtDropoff(drone.id(), s));
         } else if (drone.isReturningToBase()) {
             log.info("[TELEMETRY] Drone {} reached BASE", drone.id());
             service.onDroneArrivedAtBase(drone.id());

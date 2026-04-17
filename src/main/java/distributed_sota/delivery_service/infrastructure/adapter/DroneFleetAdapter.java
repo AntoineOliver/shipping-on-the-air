@@ -2,7 +2,6 @@ package distributed_sota.delivery_service.infrastructure.adapter;
 
 import distributed_sota.delivery_service.application.exception.DroneAssignmentFailedException;
 import distributed_sota.delivery_service.application.dto.DroneAssignmentRequestDTO;
-import distributed_sota.delivery_service.application.dto.DroneAssignmentResponseDTO;
 import distributed_sota.delivery_service.application.port.DroneFleetPort;
 import distributed_sota.delivery_service.domain.model.Delivery;
 import distributed_sota.delivery_service.domain.model.DeliveryId;

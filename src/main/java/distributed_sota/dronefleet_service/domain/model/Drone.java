@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public class Drone implements Aggregate<DroneId> {
 
+
     /* =========================
        === ENUMS INTERNES ======
        ========================= */

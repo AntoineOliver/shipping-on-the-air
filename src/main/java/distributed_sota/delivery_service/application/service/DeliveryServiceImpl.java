@@ -7,7 +7,6 @@ import distributed_sota.delivery_service.domain.event.*;
 import distributed_sota.delivery_service.domain.model.*;
 import distributed_sota.delivery_service.domain.service.DeliveryCalculator;
 
-import distributed_sota.delivery_service.infrastructure.controller.DeliveryController;
 import distributed_sota.delivery_service.infrastructure.mapper.DeliveryMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -125,12 +124,34 @@ public class DeliveryServiceImpl implements DeliveryService {
     // -------------------------------------------------------------------------
     // DRONE ASSIGNED
     // -------------------------------------------------------------------------
+    @Transactional
+    @Override
+    public void retryDroneAssignment(DeliveryId id) throws DeliveryNotFoundException, DroneAssignmentFailedException {
+        Delivery d = getDelivery(id);
+
+        if (d.getDroneId().isPresent()) {
+            return;
+        }
+
+        if (d.getStatus() != DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED) {
+            return;
+        }
+
+        log.info("[DELIVERY][RETRY] retry drone assignment for {}", id.id());
+        String droneId = droneFleetPort.requestDrone(d);
+        log.info("[DELIVERY][RETRY] id du drone found id={} and droneId={}", id.id(), droneId);
+    }
+
+    // -------------------------------------------------------------------------
+    // DRONE ASSIGNED
+    // -------------------------------------------------------------------------
     @Override
     @Transactional
     public void onDroneAssigned(DeliveryId id, String droneId)
             throws DeliveryNotFoundException {
 
         Delivery d = getDelivery(id);
+        d.assignDrone(droneId);
         log.info("[DELIVERY][ON DRONE ASSIGNED] delivery found id={}", id.id());
         WaitForPickUpEvent event = d.markWaitForPickUp();
         log.info("[DELIVERY][ON DRONE ASSIGNED] drone assigned id={}", id.id());
@@ -164,6 +185,7 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         domainEventPublisher.publishEvent(event);
         log.info("[DELIVERY][CANCEL] cancel-event published id={}", id.id());
+        d.freeDrone(d.getDroneId().toString());
     }
 
 
@@ -185,6 +207,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         log.info("[DELIVERY][FAIL] refund requested id={}", id.id());
         domainEventPublisher.publishEvent(event);
         log.info("[DELIVERY][FAIL] event published id={}", id.id());
+        d.freeDrone(d.getDroneId().toString());
     }
 
 
@@ -214,6 +237,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         log.info("[DELIVERY][DELIVERED] repo updated id={}", deliveryId.id());
         domainEventPublisher.publishEvent(event);
         log.info("[DELIVERY][DELIVERED] delivered event published id={}", deliveryId.id());
+        delivery.freeDrone(delivery.getDroneId().toString());
     }
 
     @Transactional
@@ -268,6 +292,12 @@ public class DeliveryServiceImpl implements DeliveryService {
     public Location getDropoffLocation(DeliveryId id) throws DeliveryNotFoundException {
         Delivery d = getDelivery(id);
         return d.getRequest().dropoffLocation();
+    }
+
+    @Override
+    public Optional<Location> getDroneLocation(DeliveryId id) throws DeliveryNotFoundException {
+        Delivery d = getDelivery(id);
+        return d.getDroneLocation();
     }
 
 

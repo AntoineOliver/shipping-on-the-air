@@ -3,6 +3,7 @@ package distributed_sota.delivery_service.domain.model;
 import common.ddd.Aggregate;
 import distributed_sota.delivery_service.application.exception.*;
 import distributed_sota.delivery_service.domain.event.*;
+import distributed_sota.delivery_service.domain.service.DeliveryCalculator;
 
 import java.util.Optional;
 import java.util.logging.Logger;
@@ -38,22 +39,38 @@ public class Delivery implements Aggregate<DeliveryId> {
     //-------------------------------------------------------------------------
     // UPDATE
     // -------------------------------------------------------------------------
+
     public EtaUpdatedEvent updateDroneLocation(Location location) {
+
+        if (droneId.isEmpty()) {
+            return null;
+        }
+
+        this.droneLocation = location;
+
+       // this.eta = DeliveryCalculator.updateETA(this, this.droneLocation, target);
+        this.eta = DeliveryCalculator.computeETA_2(this.getStatus(),this.getRequest().pickupLocation(),this.getRequest().dropoffLocation(),location);
+        this.remainingDuration = new RemainingDuration(this.eta);
+
+        return EtaUpdatedEvent.from(id, request.userId(), eta, remainingDuration);
+    }
+
+    /*
+    public EtaUpdatedEvent updateDroneLocation(Location location) {
+
         if (droneId.isEmpty()) {
             throw new IllegalStateException("Cannot update location: no drone assigned");
         }
         this.droneLocation = location;
 
+        if (this.getRequest().dropoffLocation() != null) {
+            this.eta = DeliveryCalculator.updateETA(this.droneLocation, this.getRequest().dropoffLocation());
+            this.remainingDuration = new RemainingDuration(this.eta);
+        }
+
         return EtaUpdatedEvent.from(id, request.userId(), eta, remainingDuration);
     }
-
-    public void updateETA(ETA eta) {
-        this.eta = eta;
-    }
-
-    public void updateRemainingDuration(RemainingDuration remainingDuration) {
-        this.remainingDuration = remainingDuration;
-    }
+    */
 
     //-------------------------------------------------------------------------
     // NEXT STEPS
@@ -121,6 +138,24 @@ public class Delivery implements Aggregate<DeliveryId> {
         return new DeliveryFailedEvent(id, request.userId(), reason);
     }
 
+    public void assignDrone(String droneId) {
+        if (this.droneId.isPresent()) {
+            throw new IllegalStateException("Drone already assigned");
+        }
+
+        this.droneId = Optional.of(droneId);
+    }
+
+    public void freeDrone(String droneId) {
+        if (this.droneId.isEmpty()) {
+            throw new IllegalStateException("Already no Drone");
+        }
+
+        this.droneId = Optional.empty();
+    }
+
+
+
     //-------------------------------------------------------------------------
     // GETTERS
     // -------------------------------------------------------------------------
@@ -136,6 +171,7 @@ public class Delivery implements Aggregate<DeliveryId> {
     public DeliveryStatus getStatus() { return status; }
     public Optional<String> getDroneId() { return droneId; }
     public Price getPrice() { return price; }
-    public RemainingDuration getRemainingDuration() { return remainingDuration; }
+    public RemainingDuration getRemainingDuration() { return new RemainingDuration(eta); }
     public ETA getETA() { return eta; }
 }
+

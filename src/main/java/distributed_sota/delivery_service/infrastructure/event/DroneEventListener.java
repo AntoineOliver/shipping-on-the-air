@@ -44,7 +44,10 @@ public class DroneEventListener {
                     );
 
             case DRONE_ASSIGNED -> {
-
+                deliveryService.onDroneAssigned(
+                        new DeliveryId(event.deliveryId()),
+                        event.droneId()
+                );
             }
         }
     }

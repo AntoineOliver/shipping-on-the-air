@@ -4,8 +4,10 @@ import common.hexagonal.InBoundPort;
 import distributed_sota.delivery_service.application.dto.*;
 import distributed_sota.delivery_service.application.exception.*;
 import distributed_sota.delivery_service.domain.model.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @InBoundPort
 public interface DeliveryService {
@@ -32,6 +34,12 @@ public interface DeliveryService {
      * @throws DeliveryNotFoundException
      */
     void onPaymentAccepted(DeliveryId deliveryId) throws DeliveryNotFoundException, DroneAssignmentFailedException;
+
+    // -------------------------------------------------------------------------
+    // DRONE ASSIGNED
+    // -------------------------------------------------------------------------
+    @Transactional
+    void retryDroneAssignment(DeliveryId id) throws DeliveryNotFoundException, DroneAssignmentFailedException;
 
     void onDroneAssigned(DeliveryId deliveryId, String droneId)
             throws DeliveryNotFoundException;
@@ -63,4 +71,5 @@ public interface DeliveryService {
     Location getDropoffLocation(DeliveryId id) throws DeliveryNotFoundException;
 
 
+    Optional<Location> getDroneLocation(DeliveryId id) throws DeliveryNotFoundException;
 }
