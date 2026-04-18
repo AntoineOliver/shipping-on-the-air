@@ -5,58 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="36b01540-98b0-4e9c-8e7c-6d3c5455069e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/doc/SOTA.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/doc/StormingEvent_Shipping_on_the_Air.pdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/doc/quality-attributes.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/doc/system-operations.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logs/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scenarios/scenario_1_again.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scenarios/scenario_2_again.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scenarios/scenario_3_again.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/event/DeliveryEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/event/PaymentEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/event/UserEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application-notification.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/logback-spring.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/PostmanCollection/UserServiceCollection.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/user-stories/stories.feature" beforeDir="false" afterPath="$PROJECT_DIR$/doc/user-stories/stories.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/bootRunDelivery.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/bootRunDelivery.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/bootRunDronefleet.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/bootRunDronefleet.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/bootRunPayment.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/bootRunPayment.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/bootRunUser.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/bootRunUser.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/delivery-e2e.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/delivery-e2e.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/run_all_bootrun.sh" beforeDir="false" afterPath="$PROJECT_DIR$/run_all_bootrun.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenarios/scenario_1_base.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scenarios/scenario_1_base.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/service/DeliveryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/application/service/DeliveryServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCanceledEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCanceledEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCompletedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCompletedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCreatedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryCreatedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryFailedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryFailedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryStartedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DeliveryStartedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DroneRequestedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/DroneRequestedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/EtaUpdatedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/EtaUpdatedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/WaitForPickUpEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/event/WaitForPickUpEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/Delivery.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/Delivery.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/RemainingDuration.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/domain/model/RemainingDuration.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/DeliveryServiceMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/DeliveryServiceMain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/event/DomainEventPublisherImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/event/DomainEventPublisherImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/mapper/DeliveryMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/delivery_service/infrastructure/mapper/DeliveryMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/EmailSenderSimulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/EmailSenderSimulator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/EventListenerImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/EventMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/NotificationServiceMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/notification_service/infrastructure/NotificationServiceMain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/payment_service/domain/event/PaymentEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/payment_service/domain/event/PaymentEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/application/port/UserEventPublisherPort.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/application/port/UserEventPublisherPort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/application/service/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/application/service/UserServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserDeletedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserDeletedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserEmailUpdatedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserEmailUpdatedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserRegisteredEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/domain/event/UserRegisteredEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/infrastructure/UserServiceMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/infrastructure/UserServiceMain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/infrastructure/event/UserEventPublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distributed_sota/user_service/infrastructure/event/UserEventPublisher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/logs/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -152,7 +101,7 @@
       <workItem from="1776270802644" duration="12288000" />
       <workItem from="1776412100801" duration="8917000" />
       <workItem from="1776453047633" duration="9134000" />
-      <workItem from="1776500732535" duration="16040000" />
+      <workItem from="1776500732535" duration="16330000" />
     </task>
     <servers />
   </component>

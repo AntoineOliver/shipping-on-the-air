@@ -113,6 +113,8 @@ This will open multiple terminals (Windows Terminal required) and start each ser
 * Payment Service → 8083
 * Notification Service → 8084
 
+Notes : if some service are not correctly the first time try it again
+
 ---
 
 ## 6. Scenarios
