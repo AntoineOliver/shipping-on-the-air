@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="36b01540-98b0-4e9c-8e7c-6d3c5455069e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/logs/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/logs/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,6 +74,7 @@
       <recent name="\\wsl.localhost\Ubuntu\home\antoineoliver\projets\SAP\A1\shipping-on-the-air" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="\\wsl.localhost\Ubuntu\home\antoineoliver\projets\SAP\A1\shipping-on-the-air" />
       <recent name="\\wsl.localhost\Ubuntu\home\antoineoliver\projets\SAP\A1\shipping-on-the-air\doc" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
@@ -101,7 +102,7 @@
       <workItem from="1776270802644" duration="12288000" />
       <workItem from="1776412100801" duration="8917000" />
       <workItem from="1776453047633" duration="9134000" />
-      <workItem from="1776500732535" duration="16330000" />
+      <workItem from="1776500732535" duration="16999000" />
     </task>
     <servers />
   </component>
