@@ -18,31 +18,4 @@ public class DeliveryMapper {
                 dto.requestedEnd()
         );
     }
-
-    public static DeliveryDTO toDTO(Delivery delivery) {
-        return new DeliveryDTO(
-                delivery.getId().id(),
-                delivery.getRequest().pickupLocation().latitude(),
-                delivery.getRequest().pickupLocation().longitude(),
-                delivery.getRequest().dropoffLocation().latitude(),
-                delivery.getRequest().dropoffLocation().longitude(),
-                delivery.getRequest().weight().value(),
-                delivery.getPrice().amount().doubleValue(),
-                delivery.getPrice().currency().getCurrencyCode(),
-                delivery.getETA().getArrivalTime()
-        );
-    }
-
-    public static DeliveryStatusDTO toStatusDTO(Delivery delivery) {
-        return new DeliveryStatusDTO(delivery.getId().id(), delivery.getStatus().name());
-    }
-
-    public static RemainingDurationDTO toRemainingDTO(Delivery delivery) {
-        return new RemainingDurationDTO(
-                delivery.getId().id(),
-                delivery.getRemainingDuration().value().toMinutes(),
-                delivery.getDroneLocation().get().latitude(),
-                delivery.getDroneLocation().get().longitude()
-        );
-    }
 }

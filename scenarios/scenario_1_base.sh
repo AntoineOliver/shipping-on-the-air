@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
 
+
 BASE_URL="http://localhost"
 DELIVERY_PORT="8080"
 USER_PORT="8081"
@@ -87,6 +88,19 @@ echo "👉 Starting payment..."
 curl -s -X POST "$BASE_URL:$PAYMENT_PORT/payments/$USER_ID$UNDERSCORE$DELIVERY_ID/start"
 
 echo "✅ Payment started"
+
+sleep 2
+
+echo "✅ Payment 1 :    "
+PAYMENT_STATUS=$(curl -s "$BASE_URL:$PAYMENT_PORT/payments/$USER_ID$UNDERSCORE$DELIVERY_ID" | tr -d '"')
+
+echo "$PAYMENT_STATUS"
+
+if [ "$PAYMENT_STATUS" = "PAYMENT_FAILED" ]; then
+  echo "❌ Payment refused → scenario ended, delivery FAILED"
+  exit 1
+fi
+
 sleep 5
 
 
@@ -103,7 +117,10 @@ while [ $SECONDS -lt $END ]; do
   echo "------------------------------------"
 
   echo "📦 DELIVERY STATUS"
-  curl -s "$BASE_URL:$DELIVERY_PORT/deliveries/$DELIVERY_ID/status" | jq
+  DELIVERY_JSON=$(curl -s "$BASE_URL:$DELIVERY_PORT/deliveries/$DELIVERY_ID/status")
+  echo "$DELIVERY_JSON" | jq
+
+  DELIVERY_STATUS=$(echo "$DELIVERY_JSON" | jq -r '.status')
 
   echo "⏱ REMAINING TIME"
   curl -s "$BASE_URL:$DELIVERY_PORT/deliveries/$DELIVERY_ID/remaining-time" | jq
@@ -113,6 +130,11 @@ while [ $SECONDS -lt $END ]; do
 
   echo "------------------------------------"
   echo ""
+
+  if [ "$DELIVERY_STATUS" = "COMPLETED" ]; then
+    echo "✅ Livraison terminée → fin du scénario"
+    exit 0
+  fi
 
   sleep 5
 done

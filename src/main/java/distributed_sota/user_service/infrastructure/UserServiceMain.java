@@ -1,6 +1,9 @@
 package distributed_sota.user_service.infrastructure;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import distributed_sota.payment_service.application.port.EventPublisherPort;
 import distributed_sota.payment_service.infrastructure.PaymentServiceMain;
+import distributed_sota.payment_service.infrastructure.event.PaymentEventPublisher;
 import distributed_sota.user_service.application.port.DeliveryPort;
 import distributed_sota.user_service.application.port.UserEventPublisherPort;
 import distributed_sota.user_service.application.repository.UserRepository;
@@ -50,9 +53,11 @@ public class UserServiceMain {
 
     // --- ADAPTER : KAFKA EVENTS ---
     @Bean
-    public UserEventPublisherPort eventPublisher(KafkaTemplate<String, String> kafkaTemplate) {
-        return new UserEventPublisher(kafkaTemplate, "user-events");
+    public UserEventPublisherPort userEventPublisher(KafkaTemplate<String, String> kafka,
+                                                     ObjectMapper mapper) {
+        return new UserEventPublisher(kafka, mapper, "user-events");
     }
+
 
     // --- SERVICE (business logic) ---
     @Bean

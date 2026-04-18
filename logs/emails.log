@@ -1,0 +1,110 @@
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Welcome!
+→ Body:
+Hello Antoine, your account is created
+→ OccurredAt: 2026-04-18T14:04:48.536992080Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Delivery Created
+→ Body:
+Your delivery order-0001 has been created
+→ OccurredAt: 2026-04-18T14:04:50.226480993Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Payment Success
+→ Body:
+Payment successful for delivery order-0001
+→ OccurredAt: 2026-04-18T14:05:00.065494783Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Waiting for Pickup
+→ Body:
+Your delivery order-0001 is waiting for pickup
+→ OccurredAt: 2026-04-18T14:05:00.280192846Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: ETA Updated
+→ Body:
+New ETA: ETA{arrivalTime=2026-04-18T14:37:10.828659036Z} | Remaining: 32 min
+→ OccurredAt: 2026-04-18T14:05:10.862297417Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: ETA Updated
+→ Body:
+New ETA: ETA{arrivalTime=2026-04-18T14:27:12.197384499Z} | Remaining: 22 min
+→ OccurredAt: 2026-04-18T14:05:12.207682785Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: ETA Updated
+→ Body:
+New ETA: ETA{arrivalTime=2026-04-18T14:17:22.194313613Z} | Remaining: 12 min
+→ OccurredAt: 2026-04-18T14:05:22.203722749Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: ETA Updated
+→ Body:
+New ETA: ETA{arrivalTime=2026-04-18T14:09:32.192671724Z} | Remaining: 4 min
+→ OccurredAt: 2026-04-18T14:05:32.202367275Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Delivery Started
+→ Body:
+Your delivery order-0001 has started
+→ OccurredAt: 2026-04-18T14:05:32.224522621Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: ETA Updated
+→ Body:
+New ETA: ETA{arrivalTime=2026-04-18T14:05:42.321371046Z} | Remaining: 0 min
+→ OccurredAt: 2026-04-18T14:05:42.327798723Z
+----------------------------------------------------
+
+[USER=Antoine-284] 
+----------------------------------------------------
+ EMAIL SIMULATED
+→ To user: Antoine-284
+→ Subject: Delivery Completed
+→ Body:
+Your delivery order-0001 is completed
+→ OccurredAt: 2026-04-18T14:05:42.350151505Z
+----------------------------------------------------
+

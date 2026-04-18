@@ -5,6 +5,7 @@ import distributed_sota.delivery_service.application.exception.*;
 import distributed_sota.delivery_service.domain.event.*;
 import distributed_sota.delivery_service.domain.service.DeliveryCalculator;
 
+import java.time.Instant;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -52,7 +53,7 @@ public class Delivery implements Aggregate<DeliveryId> {
         this.eta = DeliveryCalculator.computeETA_2(this.getStatus(),this.getRequest().pickupLocation(),this.getRequest().dropoffLocation(),location);
         this.remainingDuration = new RemainingDuration(this.eta);
 
-        return EtaUpdatedEvent.from(id, request.userId(), eta, remainingDuration);
+        return EtaUpdatedEvent.of(id.toString(), request.userId(), eta.toString(), remainingDuration.toMinutes());
     }
 
     /*
@@ -97,21 +98,21 @@ public class Delivery implements Aggregate<DeliveryId> {
         if (status != DeliveryStatus.DRONE_ASSIGNMENT_REQUESTED)
             throw new IllegalStateException("Cannot pick up before drone is assigned");
         this.status = DeliveryStatus.WAIT_FOR_PICKUP;
-        return new WaitForPickUpEvent(id, request.userId());
+        return new WaitForPickUpEvent(id.toString(), request.userId(), Instant.now());
     }
 
     public DeliveryStartedEvent markPickedUp() {
         if (status != DeliveryStatus.WAIT_FOR_PICKUP)
             throw new IllegalStateException("Cannot pick up before drone is assigned");
         this.status = DeliveryStatus.IN_PROGRESS;
-        return new DeliveryStartedEvent(id, request.userId());
+        return new DeliveryStartedEvent(id.toString(), request.userId(), Instant.now());
     }
 
     public DeliveryCompletedEvent markDelivered() {
         if (status != DeliveryStatus.IN_PROGRESS)
             throw new IllegalStateException("Delivery cannot be completed now");
         this.status = DeliveryStatus.COMPLETED;
-        return new DeliveryCompletedEvent(id, request.userId());
+        return new DeliveryCompletedEvent(id.toString(), request.userId(), Instant.now());
     }
 
     public DeliveryCanceledEvent cancel() throws DeliveryAlreadyCompletedException, DeliveryAlreadyStartedException {
@@ -126,7 +127,7 @@ public class Delivery implements Aggregate<DeliveryId> {
 
         this.status = DeliveryStatus.CANCELED;
 
-        return new DeliveryCanceledEvent(id, request.userId(), refundNeeded);
+        return new DeliveryCanceledEvent(id.toString(), request.userId(), refundNeeded, Instant.now());
     }
 
     public DeliveryFailedEvent markFailed(String reason) throws DeliveryAlreadyCompletedException {
@@ -135,7 +136,7 @@ public class Delivery implements Aggregate<DeliveryId> {
         if (this.status == DeliveryStatus.CANCELED)
             throw new IllegalStateException("Delivery already canceled");
         this.status = DeliveryStatus.FAILED;
-        return new DeliveryFailedEvent(id, request.userId(), reason);
+        return new DeliveryFailedEvent(id.toString(), request.userId(), reason, Instant.now());
     }
 
     public void assignDrone(String droneId) {

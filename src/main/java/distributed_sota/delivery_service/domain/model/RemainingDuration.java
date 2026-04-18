@@ -27,6 +27,10 @@ public class RemainingDuration implements ValueObject {
         this.remaining = Duration.ofMinutes(roundedUpMinutes);
     }
 
+    public long toMinutes() {
+        return remaining.toMinutes();
+    }
+
     public Duration value() {
         return remaining;
     }

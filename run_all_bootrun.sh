@@ -15,4 +15,7 @@ wt.exe bash -c "./gradlew bootRunDronefleet --no-daemon --no-build-cache --args=
 # Payment
 wt.exe bash -c "./gradlew bootRunPayment --no-daemon --no-build-cache --args='--server.port=8083'"
 
+# Notification
+wt.exe bash -c "./gradlew bootRunNotification --no-daemon --no-build-cache --args='--server.port=8084'"
+
 echo "Every services are running."

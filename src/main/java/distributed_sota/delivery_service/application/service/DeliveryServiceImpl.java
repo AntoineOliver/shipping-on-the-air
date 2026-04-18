@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Instant;
 import java.util.Optional;
 
 @Service
@@ -58,7 +59,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         Price price = calculator.computePrice(distance, r.weight());
         log.info("[DELIVERY][CREATE] Price calculated ={}",price);
 
-        ETA eta = calculator.computeETA(distance);
+        ETA eta = DeliveryCalculator.computeETA(distance);
         log.info("[DELIVERY][CREATE] ETA calculated ={}", eta);
 
         Delivery delivery = new  Delivery(DeliveryId.of(repository.nextId()),r,eta,price);
@@ -66,6 +67,9 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         repository.saveDelivery(delivery);
         log.info("[DELIVERY][CREATE] delivery saved with id={}", delivery.getId().id());
+
+        DeliveryCreatedEvent event = new DeliveryCreatedEvent(delivery.getId().toString(),delivery.getRequest().userId(), Instant.now());
+        domainEventPublisher.publishEvent(event);
 
         return delivery;
     }
@@ -231,7 +235,7 @@ public class DeliveryServiceImpl implements DeliveryService {
         log.info("[DELIVERY][DELIVERED] on drone delivered for delivery with id={}", deliveryId.id());
         Delivery delivery = getDelivery(deliveryId);
         log.info("[DELIVERY][DELIVERED] delivery found id={}", deliveryId.id());
-        var event = delivery.markDelivered();
+        DeliveryCompletedEvent event = delivery.markDelivered();
         log.info("[DELIVERY][DELIVERED] delivery delivered id={}", deliveryId.id());
         repository.saveDelivery(delivery);
         log.info("[DELIVERY][DELIVERED] repo updated id={}", deliveryId.id());

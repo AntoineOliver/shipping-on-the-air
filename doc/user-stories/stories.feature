@@ -92,7 +92,6 @@ Scenario: Drone unable to start
   And alerts the Drone Manager
 
 
-
 Feature: Real-time Tracking
 
 
@@ -100,7 +99,6 @@ Scenario: User tracks ongoing delivery
   Given a delivery in progress
   When the user opens the tracking interface
   Then the system displays the drone’s live position and ETA
-
 
 
 Feature: Delivery Completion
@@ -120,19 +118,9 @@ Scenario: Delivery failure
   
 Feature: Refund Processing
 
-
 Scenario: Automatic refund on failed delivery
   Given a delivery marked "Failed"
   When the system requests a refund
   Then the Payment Service processes it
   And the user receives confirmation
 
-
-Feature: Drone Maintenance Management
-
-
-Scenario: Schedule maintenance for drone
-  Given a drone flagged for maintenance
-  When the Maintenance Operator schedules a repair
-  Then the Drone Manager marks it "UnderMaintenance"
-  And the drone becomes unavailable for delivery

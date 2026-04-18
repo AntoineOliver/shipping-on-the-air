@@ -1,0 +1,16 @@
+server:
+  port: 8084
+
+services:
+  delivery:
+    base-url: http://localhost:8084/notifications
+
+spring:
+  kafka:
+    consumer:
+      group-id: notification-service
+    bootstrap-servers: localhost:9092
+
+logging:
+  file:
+    name: logs/application.log
